@@ -1,0 +1,6 @@
+name: dungin
+version: '${version}'
+
+main: org.Omaresz.dungin.Dungin
+api-version: '26.2'
+load: POSTWORLD
