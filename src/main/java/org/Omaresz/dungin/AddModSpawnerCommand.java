@@ -12,9 +12,11 @@ public class AddModSpawnerCommand implements BasicCommand {
     @Override
     public void execute(CommandSourceStack commandSourceStack, String[] args) {
         Dungin.MOD_SPAWNER_LIST.add(new MobSpawner(new Location(commandSourceStack.getExecutor().getWorld(),
-                Integer.valueOf(args[0]),
-                Integer.valueOf(args[0]),
-                Integer.valueOf(args[0])
-        ), ));
+                Integer.parseInt(args[0]),
+                Integer.parseInt(args[0]),
+                Integer.parseInt(args[0])
+        ), Dungin.BASIC_ZOMBIE, 20));
     }
+
+
 }

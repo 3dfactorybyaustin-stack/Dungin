@@ -21,4 +21,8 @@ public class MobSpawner {
         entity.spawnAt(loc);
     }
 
+    public int getInterval(){
+        return interval;
+    }
+
 }
