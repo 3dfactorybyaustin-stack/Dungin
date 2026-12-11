@@ -9,13 +9,12 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.ArrayList;
 import java.util.List;
 
+
+
 public final class Dungin extends JavaPlugin {
-    public static final World defaultWorld = Bukkit.getWorld("world");
-    public static final Location dummyLocation = new Location(defaultWorld, 0, 0, 0);
 
 
 
-    public static final Zombie BASIC_ZOMBIE = defaultWorld.createEntity(dummyLocation, Zombie.class);
 
 
 
@@ -34,6 +33,9 @@ public final class Dungin extends JavaPlugin {
 
 
         ImportiantMethods.buildSpawnerTicks(this);
+        DungeonMobs.oneTimeSetup(this);
+
+        this.getServer().getPluginManager().registerEvents(new Listeners(), this);
         this.registerCommand("createSpawner", new AddModSpawnerCommand());
     }
 

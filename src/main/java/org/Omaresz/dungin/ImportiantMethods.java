@@ -1,6 +1,8 @@
 package org.Omaresz.dungin;
 
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
@@ -15,7 +17,39 @@ public class ImportiantMethods {
         for (MobSpawner obj : Dungin.MOD_SPAWNER_LIST) {
             Bukkit.getScheduler().runTaskTimer(plugin, task -> {
                 obj.spawn();
-            }, 0, obj.getInterval());
+            }, obj.getInterval(), obj.getInterval());
         }
+
+    }
+
+    public static Location getHighestInRange(Location loc, int range) {
+        Location start = loc.clone();
+        start.subtract(0, (range / 2 + (range % 2)), 0);
+        start.toBlockLocation();
+        int step = 0;
+        Location temp = null;
+        for (int i = 0; i < range + 2; i++) {
+            if (start.getBlock().isSolid()) {
+                broadcast("found solid at " + start.getY());
+                temp = start.clone();
+                step = 0;
+            }
+            else step++;
+            if (step == 2 && temp != null) {
+                broadcast("found " + temp.getY());
+                return temp.toBlockLocation();
+
+            }
+            start.add(0, 1, 0);
+        }
+
+
+        return null;
+    }
+
+    public static void broadcast(String s) {
+        Bukkit.broadcast(MiniMessage.miniMessage().deserialize("Broadcast: " + s));
     }
 }
+
+
