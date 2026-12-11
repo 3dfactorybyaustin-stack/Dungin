@@ -6,6 +6,8 @@ import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 
+import java.util.List;
+
 public class MobSpawner {
     private Location loc;
     private String entity;
@@ -14,6 +16,8 @@ public class MobSpawner {
     private String type;
     private int spawnCount;
     private String id;
+
+    private static List<String> TYPE_LIST = List.of("static", "normal");
 
 
     public MobSpawner(String id, Location l, String e, int i, String t, int spawnCount) {
@@ -31,11 +35,9 @@ public class MobSpawner {
         } else if (type.equals("normal")) {
             for (int i = 0; i < spawnCount; i++) {
                 Location temp = loc.clone();
-                ImportiantMethods.broadcast("<green>start " + temp.getY());
                 temp.add((Math.random() * 6) - 3, 0, (Math.random() * 6) - 3);
                 temp = ImportiantMethods.getHighestInRange(temp.clone(), 10);
-                if (temp == null) Bukkit.broadcast(MiniMessage.miniMessage().deserialize("null"));
-                else {
+                if (!(temp == null)) {
                     temp.add(0.5, 1, 0.5);
                     DungeonMobs.spawnDungeonMob(temp, "basicZombie");
                 }
@@ -50,5 +52,19 @@ public class MobSpawner {
     public Location getLocation(){ return loc; }
     public boolean isActive(){ return active; }
     public String getType(){ return type; }
+    public String getId() { return id; }
+
+    public void activate() {
+        active = true;
+    }
+    public void deactivate(){
+        active = false;
+    }
+
+    public static List<String> getTypeList() {
+        return TYPE_LIST;
+    }
+
+
 
 }

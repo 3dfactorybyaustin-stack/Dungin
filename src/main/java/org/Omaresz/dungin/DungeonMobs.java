@@ -11,6 +11,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
 import javax.naming.Name;
+import java.util.List;
 
 public class DungeonMobs {
     public static Location dummyLocation;
@@ -19,14 +20,15 @@ public class DungeonMobs {
 
     public static NamespacedKey DUNGEON_MOB;
 
+    public static List<String> MOB_LIST;
+
 
     public static void oneTimeSetup(Plugin plugin){
         baseWorld = Bukkit.getWorlds().getFirst();
         dummyLocation = new Location(baseWorld, 0, 0, 0);
 
         DUNGEON_MOB = new NamespacedKey(plugin, "dungin_dungeonMob");
-
-
+        MOB_LIST = List.of("basicZombie", "armoredZombie");
 
     }
 
@@ -49,5 +51,10 @@ public class DungeonMobs {
 
             });
         }
+    }
+
+
+    public static List<String> getMobList() {
+        return MOB_LIST;
     }
 }

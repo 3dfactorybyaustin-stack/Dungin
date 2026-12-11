@@ -1,9 +1,7 @@
 package org.Omaresz.dungin;
 
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.entity.Zombie;
+import org.Omaresz.dungin.commands.AddModSpawnerCommand;
+import org.Omaresz.dungin.commands.CTLCommands;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
@@ -37,6 +35,7 @@ public final class Dungin extends JavaPlugin {
 
         this.getServer().getPluginManager().registerEvents(new Listeners(), this);
         this.registerCommand("createSpawner", new AddModSpawnerCommand());
+        this.registerCommand("dunginctl", new CTLCommands());
     }
 
     @Override

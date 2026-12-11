@@ -1,12 +1,16 @@
-package org.Omaresz.dungin;
+package org.Omaresz.dungin.commands;
 
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.bukkit.Bukkit;
+import org.Omaresz.dungin.DungeonMobs;
+import org.Omaresz.dungin.Dungin;
+import org.Omaresz.dungin.ImportiantMethods;
+import org.Omaresz.dungin.MobSpawner;
 import org.bukkit.Location;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 
 public class AddModSpawnerCommand implements BasicCommand {
@@ -26,5 +30,15 @@ public class AddModSpawnerCommand implements BasicCommand {
         else commandSourceStack.getExecutor().sendMessage(MiniMessage.miniMessage().deserialize("<red><italic>Invalid Arguments"));
     }
 
-
+    @Override
+    public List<String> suggest(CommandSourceStack source, String[] args) {
+        switch (args.length) {
+            case 0: return List.of("name");
+            case 2: return DungeonMobs.getMobList();
+            case 3: return List.of("delay(Ticks");
+            case 4: return MobSpawner.getTypeList();
+            case 5: return List.of("spawnCount");
+        }
+        return null;
+    }
 }

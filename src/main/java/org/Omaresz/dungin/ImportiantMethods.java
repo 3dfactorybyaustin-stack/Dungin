@@ -6,10 +6,14 @@ import org.bukkit.Location;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ImportiantMethods {
     private static List<MobSpawner> activeList = new ArrayList<>();
+
+    private static Map<String, Object> OBJECT_MAP = new HashMap<>();
 
 
 
@@ -50,6 +54,29 @@ public class ImportiantMethods {
     public static void broadcast(String s) {
         Bukkit.broadcast(MiniMessage.miniMessage().deserialize("Broadcast: " + s));
     }
+
+
+    public static void updateObjectMap() {
+        for (MobSpawner obj : Dungin.MOD_SPAWNER_LIST) {
+            OBJECT_MAP.put(obj.getId(), obj);
+        }
+    }
+
+    public static void activateObject(String id) {
+        if (OBJECT_MAP.containsKey(id)) {
+            MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
+            obj.activate();
+        }
+    }
+
+    public static void deactivateObject(String id) {
+        if (OBJECT_MAP.containsKey(id)) {
+            MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
+            obj.deactivate();
+            broadcast("done: " + obj.isActive());
+        }
+    }
 }
+
 
 
