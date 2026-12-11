@@ -3,6 +3,7 @@ package org.Omaresz.dungin;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
@@ -11,20 +12,20 @@ import java.util.List;
 import java.util.Map;
 
 public class ImportiantMethods {
-    private static List<MobSpawner> activeList = new ArrayList<>();
-
-    private static Map<String, Object> OBJECT_MAP = new HashMap<>();
+    public static Map<String, Object> OBJECT_MAP = new HashMap<>();
+    public static List<String> NAMESPACE = new ArrayList<>();
 
 
 
     public static void buildSpawnerTicks(Plugin plugin) {
         for (MobSpawner obj : Dungin.MOD_SPAWNER_LIST) {
             Bukkit.getScheduler().runTaskTimer(plugin, task -> {
-                obj.spawn();
+                if (obj.isActive()) obj.spawn();
             }, obj.getInterval(), obj.getInterval());
         }
 
     }
+
 
     public static Location getHighestInRange(Location loc, int range) {
         Location start = loc.clone();
@@ -59,6 +60,7 @@ public class ImportiantMethods {
     public static void updateObjectMap() {
         for (MobSpawner obj : Dungin.MOD_SPAWNER_LIST) {
             OBJECT_MAP.put(obj.getId(), obj);
+            NAMESPACE.add(obj.getId());
         }
     }
 
@@ -73,9 +75,18 @@ public class ImportiantMethods {
         if (OBJECT_MAP.containsKey(id)) {
             MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
             obj.deactivate();
-            broadcast("done: " + obj.isActive());
         }
     }
+
+    public static void dunginMessage(Player p, String message, String type) {
+        if (type.equals("normal")) {
+            p.sendMessage(MiniMessage.miniMessage().deserialize("<!italic><white><bold>[<!bold><#E02D2D>D<#CA2525>U<#B31D1D>N<#9D1616>G<#860E0E>I<#700606>N<white><bold>]<!bold> - <gray>" + message));
+        } else if (type.equals("warn")) {
+            p.sendMessage(MiniMessage.miniMessage().deserialize("<!italic><white><bold>[<!bold><#E02D2D>D<#CA2525>U<#B31D1D>N<#9D1616>G<#860E0E>I<#700606>N<white><bold>]<!bold> - <red>" + message));
+        } else if (type.equals("success")) {
+            p.sendMessage(MiniMessage.miniMessage().deserialize("<!italic><white><bold>[<!bold><#E02D2D>D<#CA2525>U<#B31D1D>N<#9D1616>G<#860E0E>I<#700606>N<white><bold>]<!bold> - <green>" + message));
+        }
+        }
 }
 
 

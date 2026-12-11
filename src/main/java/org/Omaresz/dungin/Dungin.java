@@ -30,7 +30,7 @@ public final class Dungin extends JavaPlugin {
         // Plugin startup logic
 
 
-        ImportiantMethods.buildSpawnerTicks(this);
+        //ImportiantMethods.buildSpawnerTicks(this);
         DungeonMobs.oneTimeSetup(this);
 
         this.getServer().getPluginManager().registerEvents(new Listeners(), this);

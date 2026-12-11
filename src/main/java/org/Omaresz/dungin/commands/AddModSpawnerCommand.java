@@ -8,6 +8,7 @@ import org.Omaresz.dungin.Dungin;
 import org.Omaresz.dungin.ImportiantMethods;
 import org.Omaresz.dungin.MobSpawner;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
@@ -18,14 +19,22 @@ public class AddModSpawnerCommand implements BasicCommand {
 
     @Override
     public void execute(CommandSourceStack commandSourceStack, String[] args) {
-        if (args.length > 4) {
+        if (args.length > 2) {
+            if (ImportiantMethods.NAMESPACE.contains(args[0])){
+                ImportiantMethods.dunginMessage((Player) (commandSourceStack.getExecutor()), "object id already in namespace", "warn");
+                return;
+            } else if (!DungeonMobs.getMobList().contains(args[1])){
+                ImportiantMethods.dunginMessage((Player) (commandSourceStack.getExecutor()), "Dungin mob does not exist", "warn");
+                return;
+            }
             Location loc = commandSourceStack.getLocation();
             Dungin.MOD_SPAWNER_LIST.add(new MobSpawner(args[0], new Location(DungeonMobs.baseWorld,
                     loc.getX(),
                     loc.getY(),
                     loc.getZ()
-            ), args[1], Integer.parseInt(args[2]), args[3], Integer.parseInt(args[4])));
-            ImportiantMethods.buildSpawnerTicks(JavaPlugin.getPlugin(Dungin.class));
+            ), args[1], args[2], Integer.parseInt(args[3])));
+            //ImportiantMethods.buildSpawnerTicks(JavaPlugin.getPlugin(Dungin.class));
+            ImportiantMethods.dunginMessage((Player) (commandSourceStack.getExecutor()), "created '<gray>" + args[0] + "<green>' spawner object", "success");
         }
         else commandSourceStack.getExecutor().sendMessage(MiniMessage.miniMessage().deserialize("<red><italic>Invalid Arguments"));
     }
@@ -35,10 +44,8 @@ public class AddModSpawnerCommand implements BasicCommand {
         switch (args.length) {
             case 0: return List.of("name");
             case 2: return DungeonMobs.getMobList();
-            case 3: return List.of("delay(Ticks");
-            case 4: return MobSpawner.getTypeList();
-            case 5: return List.of("spawnCount");
+            case 3: return MobSpawner.getTypeList();
         }
-        return null;
+        return List.of("");
     }
 }

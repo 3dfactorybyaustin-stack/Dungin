@@ -1,5 +1,6 @@
 package org.Omaresz.dungin;
 
+import com.sun.source.tree.ImportTree;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
@@ -19,6 +20,7 @@ public class DungeonMobs {
 
 
     public static NamespacedKey DUNGEON_MOB;
+    public static NamespacedKey DUNGEON_MOB_SPAWNER;
 
     public static List<String> MOB_LIST;
 
@@ -27,19 +29,25 @@ public class DungeonMobs {
         baseWorld = Bukkit.getWorlds().getFirst();
         dummyLocation = new Location(baseWorld, 0, 0, 0);
 
+        DUNGEON_MOB_SPAWNER = new NamespacedKey(plugin, "dungin_dungeonMobSpawner");
         DUNGEON_MOB = new NamespacedKey(plugin, "dungin_dungeonMob");
         MOB_LIST = List.of("basicZombie", "armoredZombie");
 
     }
 
 
-    public static void spawnDungeonMob(Location loc, String s) {
+    public static void spawnDungeonMob(Location loc, String s, MobSpawner spawner) {
         if (s.equals("basicZombie")) {
             baseWorld.spawn(loc, Zombie.class, mob -> {
                 mob.getEquipment().clear();
                 mob.getAttribute(Attribute.MAX_HEALTH).setBaseValue(30);
                 mob.customName(MiniMessage.miniMessage().deserialize("<red><!italic>Zombie"));
                 mob.getPersistentDataContainer().set(DUNGEON_MOB, PersistentDataType.STRING, "basicZombie");
+                ImportiantMethods.broadcast(spawner.getId());
+                ImportiantMethods.broadcast(spawner.getMob().toString());
+                mob.getPersistentDataContainer().set(DUNGEON_MOB_SPAWNER, PersistentDataType.STRING, spawner.getId());
+                spawner.addMob(mob);
+
             });
         } else if (s.equals("armoredZombie")) {
             baseWorld.spawn(loc, Zombie.class, mob -> {
@@ -48,6 +56,7 @@ public class DungeonMobs {
                 mob.setRiptiding(true);
                 mob.getEquipment().clear();
                 mob.getEquipment().setHelmet(new ItemStack(Material.ACACIA_BOAT));
+                spawner.addMob(mob);
 
             });
         }
