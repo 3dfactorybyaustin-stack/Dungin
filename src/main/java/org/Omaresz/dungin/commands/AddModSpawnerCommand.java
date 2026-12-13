@@ -5,11 +5,10 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.Omaresz.dungin.DungeonMobs;
 import org.Omaresz.dungin.Dungin;
-import org.Omaresz.dungin.ImportiantMethods;
+import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.Omaresz.dungin.MobSpawner;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
 
@@ -32,7 +31,7 @@ public class AddModSpawnerCommand implements BasicCommand {
                     loc.getX(),
                     loc.getY(),
                     loc.getZ()
-            ), args[1], args[2], Integer.parseInt(args[3])));
+            ), args[1], args[2], Integer.parseInt(args[3]), true));
             //ImportiantMethods.buildSpawnerTicks(JavaPlugin.getPlugin(Dungin.class));
             ImportiantMethods.dunginMessage((Player) (commandSourceStack.getExecutor()), "created '<gray>" + args[0] + "<green>' spawner object", "success");
         }

@@ -1,17 +1,14 @@
 package org.Omaresz.dungin;
 
-import com.sun.source.tree.ImportTree;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Zombie;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
-import javax.naming.Name;
 import java.util.List;
 
 public class DungeonMobs {
@@ -46,6 +43,7 @@ public class DungeonMobs {
                 ImportiantMethods.broadcast(spawner.getId());
                 ImportiantMethods.broadcast(spawner.getMob().toString());
                 mob.getPersistentDataContainer().set(DUNGEON_MOB_SPAWNER, PersistentDataType.STRING, spawner.getId());
+                mob.setShouldBurnInDay(false);
                 spawner.addMob(mob);
 
             });
@@ -56,6 +54,7 @@ public class DungeonMobs {
                 mob.setRiptiding(true);
                 mob.getEquipment().clear();
                 mob.getEquipment().setHelmet(new ItemStack(Material.ACACIA_BOAT));
+                mob.setShouldBurnInDay(false);
                 spawner.addMob(mob);
 
             });

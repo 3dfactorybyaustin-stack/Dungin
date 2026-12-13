@@ -2,9 +2,9 @@ package org.Omaresz.dungin.commands;
 
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
-import org.Omaresz.dungin.DungeonMobs;
 import org.Omaresz.dungin.Dungin;
-import org.Omaresz.dungin.ImportiantMethods;
+import org.Omaresz.dungin.backend.DunginFiles;
+import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.Omaresz.dungin.MobSpawner;
 import org.bukkit.entity.Player;
 
@@ -36,7 +36,9 @@ public class CTLCommands implements BasicCommand {
 
 
         else if (args[0].equals("debug")) {
-            ImportiantMethods.broadcast(MobSpawner.SPAWNER_MAP.get("test").getMobList().toString());
+            for (MobSpawner spawner : Dungin.MOD_SPAWNER_LIST) {
+                spawner.spawn();
+            }
         }
 
 
@@ -52,6 +54,18 @@ public class CTLCommands implements BasicCommand {
                 ImportiantMethods.dunginMessage((Player) commandSourceStack.getExecutor(), "Object Active Status: " + ImportiantMethods.getStatus(args[1]), "success");
             } else ImportiantMethods.dunginMessage((Player) commandSourceStack.getExecutor(), "Unknown Object", "warn");
         }
+        else if (args[0].equals("load")) {
+            if (!(args.length > 1)) {
+                ImportiantMethods.dunginMessage((Player) commandSourceStack.getExecutor(), "Dont do this unless you know what you are doing! THIS WILL CLEAR ANY UNSAVED CHANGES! - <grey> Run with -f to bypass this message", "warn");
+                return;
+            }
+            if (args[1].equals("-f")) {
+                DunginFiles.loadFile();
+                ImportiantMethods.dunginMessage((Player) commandSourceStack.getExecutor(), "All Files loaded from memory", "success");
+            }
+            else ImportiantMethods.dunginMessage((Player) commandSourceStack.getExecutor(), "Dont do this unless you know what you are doing! THIS WILL CLEAR ANY UNSAVED CHANGES! - <grey> Run with -f to bypass this message", "warn");
+
+        }
     }
 
 
@@ -59,9 +73,11 @@ public class CTLCommands implements BasicCommand {
     public List<String> suggest(CommandSourceStack source, String[] args) {
             if (args.length == 0) {
                 ImportiantMethods.broadcast("pass0");
-                return List.of("activate", "deactivate", "toggle", "save", "toggledebug", "status");
+                return List.of("activate", "deactivate", "toggle", "save", "toggledebug", "status", "load");
             } else if (args.length == 2){
                 if (args[0].equals("deactivate")) {
+                    return ImportiantMethods.NAMESPACE;
+                } else if (args[0].equals("activate")) {
                     return ImportiantMethods.NAMESPACE;
                 }
             }

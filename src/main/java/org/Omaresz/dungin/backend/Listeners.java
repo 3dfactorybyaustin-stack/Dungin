@@ -1,7 +1,9 @@
-package org.Omaresz.dungin;
+package org.Omaresz.dungin.backend;
 
 
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.Omaresz.dungin.DungeonMobs;
+import org.Omaresz.dungin.Dungin;
+import org.Omaresz.dungin.MobSpawner;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -16,10 +18,19 @@ public class Listeners implements Listener {
             String s = event.getEntity().getPersistentDataContainer().get(DungeonMobs.DUNGEON_MOB_SPAWNER, PersistentDataType.STRING);
             MobSpawner spawner = MobSpawner.SPAWNER_MAP.get(s);
             spawner.getMobList().remove(event.getEntity());
+            ImportiantMethods.broadcast("detected - " + spawner.getId());
+            ImportiantMethods.broadcast(spawner.getMobList().toString());
+            ImportiantMethods.broadcast("check - " + spawner.checkMobListReady());
             if (spawner.checkMobListReady() && spawner.isActive()) {
-                Bukkit.getScheduler().runTaskLater(Dungin.plugin, task -> {
-                    spawner.spawn();
-                }, 60);
+                if (!spawner.getSpawning()) {
+                    spawner.spawningTrue();
+                    Bukkit.getScheduler().runTaskLater(Dungin.plugin, task -> {
+                        ImportiantMethods.broadcast("sentSpawn");
+                        spawner.spawn();
+                        spawner.spawningFalse();
+
+                    }, 60);
+                }
             }
         }
     }

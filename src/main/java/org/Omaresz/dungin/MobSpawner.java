@@ -1,10 +1,10 @@
 package org.Omaresz.dungin;
 
-import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.bukkit.Bukkit;
+import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.bukkit.Location;
-import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,30 +14,32 @@ import java.util.Map;
 public class MobSpawner {
     private Location loc;
     private String entity;
-    private int interval;
     private boolean active;
     private String type;
     private int spawnCount;
     private String id;
     private List<Mob> mobList = new ArrayList<>();
+    private boolean spawning = false;
 
     private static List<String> TYPE_LIST = List.of("static", "normal");
 
     public static Map<String, MobSpawner> SPAWNER_MAP = new HashMap<>();
 
+    private static final List<MobSpawner> delayList = new ArrayList<>();
 
-    public MobSpawner(String id, Location l, String e, String t, int spawnCount) {
+
+    public MobSpawner(String id, Location l, String e, String t, int spawnCount, boolean onCreate) {
         this.id = id;
         loc = l.clone();
         entity = e;
-        interval = 0;
         active = true;
         type = t;
         this.spawnCount = spawnCount;
         ImportiantMethods.NAMESPACE.add(id);
         ImportiantMethods.OBJECT_MAP.put(id, this);
         SPAWNER_MAP.put(id, this);
-        this.spawn();
+        if (onCreate) this.spawn();
+        else delayList.add(this);
     }
 
     public void spawn() {
@@ -63,8 +65,8 @@ public class MobSpawner {
         return false;
     }
 
-    public int getInterval() {
-        return interval;
+    public int getSpawnCount() {
+        return spawnCount;
     }
 
     public String getMob() {
@@ -105,10 +107,28 @@ public class MobSpawner {
         active = false;
         ImportiantMethods.dunginDevBroadcast("Object Deactivated - <green>" + id);
     }
+    public void spawningTrue() {
+        spawning = true;
+    }
+    public void spawningFalse() {
+        spawning = false;
+    }
+    public boolean getSpawning() {
+        return spawning;
+    }
 
     public static List<String> getTypeList() {
         return TYPE_LIST;
     }
 
+    public static void addPercistaintMobs() {
 
+    }
+/*
+    public static void spawnDelayed(MobSpawner spawner) {
+        if (spawner.checkMobListReady() && spawner.isActive()) {
+            spawner.spawn();
+        }
+    }
+*/
 }
