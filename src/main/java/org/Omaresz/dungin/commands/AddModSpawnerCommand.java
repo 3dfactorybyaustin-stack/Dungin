@@ -45,6 +45,7 @@ public class AddModSpawnerCommand implements BasicCommand {
             case 0: return List.of("name");
             case 2: return DungeonMobs.getMobList();
             case 3: return MobSpawner.getTypeList();
+            case 4: return List.of("spawnCount");
         }
         return List.of("");
     }

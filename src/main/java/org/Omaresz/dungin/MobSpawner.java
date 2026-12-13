@@ -97,10 +97,13 @@ public class MobSpawner {
 
     public void activate() {
         active = true;
+        if (mobList.size() < 2) spawn();
+        ImportiantMethods.dunginDevBroadcast("Object Activated - <green>" + id);
     }
 
     public void deactivate() {
         active = false;
+        ImportiantMethods.dunginDevBroadcast("Object Deactivated - <green>" + id);
     }
 
     public static List<String> getTypeList() {

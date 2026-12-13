@@ -16,8 +16,10 @@ public class Listeners implements Listener {
             String s = event.getEntity().getPersistentDataContainer().get(DungeonMobs.DUNGEON_MOB_SPAWNER, PersistentDataType.STRING);
             MobSpawner spawner = MobSpawner.SPAWNER_MAP.get(s);
             spawner.getMobList().remove(event.getEntity());
-            if (spawner.checkMobListReady()) {
-                spawner.spawn();
+            if (spawner.checkMobListReady() && spawner.isActive()) {
+                Bukkit.getScheduler().runTaskLater(Dungin.plugin, task -> {
+                    spawner.spawn();
+                }, 60);
             }
         }
     }
