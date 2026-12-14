@@ -2,7 +2,9 @@ package org.Omaresz.dungin.backend;
 
 import org.Omaresz.dungin.Dungin;
 import org.Omaresz.dungin.MobSpawner;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
@@ -10,10 +12,12 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class DunginFiles {
     private static File objectList;
     private static File debugPlayerListFile;
+    public static List<String> playerUUIDList = new ArrayList<>();
 
     private static YamlConfiguration objectListYML;
     private static YamlConfiguration debugPlayerListYML;
@@ -42,7 +46,13 @@ public class DunginFiles {
             }
         }
     }
+
+
     public static void saveFile() throws IOException {
+
+
+
+        //Mob Spawners
         List<String> idList = new ArrayList<>();
         List<Location> locationList = new ArrayList<>();
         List<String> entityList = new ArrayList<>();
@@ -63,13 +73,14 @@ public class DunginFiles {
         objectListYML.set("typeList", typeList);
         objectListYML.set("spawnCountList", spawnCountList);
 
+        //Debug Players
 
         List<String> playerList = new ArrayList<>();
         for (Player p : ImportiantMethods.DEBUG_PLAYER_LIST) {
             playerList.add(p.getUniqueId().toString());
         }
 
-        debugPlayerListYML.set("debugPlayerList", playerList);
+        debugPlayerListYML.set("", playerList);
 
 
         objectListYML.save(objectList);
@@ -78,6 +89,8 @@ public class DunginFiles {
     }
 
     public static void loadFile() {
+
+        //Mob Spawners
         List<String> idList = objectListYML.getStringList("idList");
         List<Location> locationList = new ArrayList<>();
         for (Object obj : objectListYML.getList("locationList", List.of())) {
@@ -92,5 +105,8 @@ public class DunginFiles {
             Dungin.MOD_SPAWNER_LIST.add(new MobSpawner(idList.get(i), locationList.get(i), entityList.get(i), typeList.get(i), spawnCountList.get(i), false));
         }
 
+        //Debug Players
     }
+
+
 }

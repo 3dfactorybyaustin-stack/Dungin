@@ -44,7 +44,7 @@ public final class Dungin extends JavaPlugin {
         this.registerCommand("createSpawner", new AddModSpawnerCommand());
         this.registerCommand("dunginctl", new CTLCommands());
         this.registerCommand("dctl", new CTLCommands());
-        MobSpawner.addPercistaintMobs();
+        MobSpawner.MobSpawnerDelay();
 
     }
 
@@ -56,5 +56,6 @@ public final class Dungin extends JavaPlugin {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        MobSpawner.purgeMobs();
     }
 }

@@ -40,8 +40,6 @@ public class DungeonMobs {
                 mob.getAttribute(Attribute.MAX_HEALTH).setBaseValue(30);
                 mob.customName(MiniMessage.miniMessage().deserialize("<red><!italic>Zombie"));
                 mob.getPersistentDataContainer().set(DUNGEON_MOB, PersistentDataType.STRING, "basicZombie");
-                ImportiantMethods.broadcast(spawner.getId());
-                ImportiantMethods.broadcast(spawner.getMob().toString());
                 mob.getPersistentDataContainer().set(DUNGEON_MOB_SPAWNER, PersistentDataType.STRING, spawner.getId());
                 mob.setShouldBurnInDay(false);
                 spawner.addMob(mob);

@@ -31,13 +31,11 @@ public class ImportiantMethods {
         Location temp = null;
         for (int i = 0; i < range + 2; i++) {
             if (start.getBlock().isSolid()) {
-                broadcast("found solid at " + start.getY());
                 temp = start.clone();
                 step = 0;
             }
             else step++;
             if (step == 2 && temp != null) {
-                broadcast("found " + temp.getY());
                 return temp.toBlockLocation();
 
             }

@@ -4,12 +4,8 @@ import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
-import org.bukkit.persistence.PersistentDataType;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class MobSpawner {
     private Location loc;
@@ -18,7 +14,7 @@ public class MobSpawner {
     private String type;
     private int spawnCount;
     private String id;
-    private List<Mob> mobList = new ArrayList<>();
+    private List<UUID> mobList = new ArrayList<>();
     private boolean spawning = false;
 
     private static List<String> TYPE_LIST = List.of("static", "normal");
@@ -88,12 +84,12 @@ public class MobSpawner {
     public String getId() {
         return id;
     }
-    public List<Mob> getMobList() {
+    public List<UUID> getMobList() {
         return mobList;
     }
 
     public void addMob(Mob mob) {
-        mobList.add(mob);
+        mobList.add(mob.getUniqueId());
         ImportiantMethods.broadcast("added " + mob.toString());
     }
 
@@ -121,8 +117,16 @@ public class MobSpawner {
         return TYPE_LIST;
     }
 
-    public static void addPercistaintMobs() {
+    public static void MobSpawnerDelay() {
+        for (MobSpawner spawner : delayList) {
+            spawner.spawn();
+        }
+    }
 
+    public static void purgeMobs() {
+        for (Mob mob : DungeonMobs.baseWorld.getEntitiesByClass(Mob.class)) {
+            if (mob.getPersistentDataContainer().has(DungeonMobs.DUNGEON_MOB_SPAWNER)) mob.remove();
+        }
     }
 /*
     public static void spawnDelayed(MobSpawner spawner) {

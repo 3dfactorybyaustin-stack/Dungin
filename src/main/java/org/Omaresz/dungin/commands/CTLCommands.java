@@ -36,9 +36,7 @@ public class CTLCommands implements BasicCommand {
 
 
         else if (args[0].equals("debug")) {
-            for (MobSpawner spawner : Dungin.MOD_SPAWNER_LIST) {
-                spawner.spawn();
-            }
+
         }
 
 
