@@ -5,20 +5,18 @@ import org.Omaresz.dungin.Dungin;
 import org.Omaresz.dungin.MobSpawner;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ImportiantMethods {
     public static Map<String, Object> OBJECT_MAP = new HashMap<>();
     public static List<String> NAMESPACE = new ArrayList<>();
-    public static final List<Player> DEBUG_PLAYER_LIST = new ArrayList<>();
+    public static final List<OfflinePlayer> DEBUG_PLAYER_LIST = new ArrayList<>();
 
     //mobs spawner methods
 
@@ -83,23 +81,42 @@ public class ImportiantMethods {
         else dunginDevBroadcast("object status call failed - <red>" + id);
         return false;
     }
+    public static void removeObject(String id) {
+        if (OBJECT_MAP.containsKey(id)) {
+            MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
+            obj.remove();
+            dunginDevBroadcast("object removed - <green>" + id);
+        }
+        else dunginDevBroadcast("object removal failed - <red>" + id);
+    }
 
     public static void dunginMessage(Player p, String message, String type) {
         switch (type) {
             case "normal" ->
-                    p.sendMessage(MiniMessage.miniMessage().deserialize("<!italic><grey>[<#E02D2D>D<#CA2525>U<#B31D1D>N<#9D1616>G<#860E0E>I<#700606>N<grey>]<white> - <gray>" + message));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(Dungin.PREFIX + " - <gray>" + message));
             case "warn" ->
-                    p.sendMessage(MiniMessage.miniMessage().deserialize("<!italic><grey>[<#E02D2D>D<#CA2525>U<#B31D1D>N<#9D1616>G<#860E0E>I<#700606>N<grey>]<white> - <red>" + message));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(Dungin.PREFIX + " <red>" + message));
             case "success" ->
-                    p.sendMessage(MiniMessage.miniMessage().deserialize("<!italic><grey>[><#E02D2D>D<#CA2525>U<#B31D1D>N<#9D1616>G<#860E0E>I<#700606>N<grey>]<white> - <green>" + message));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(Dungin.PREFIX + " <green>" + message));
         }
     }
 
     public static void dunginDevBroadcast(String message) {
-        for (Player p : DEBUG_PLAYER_LIST) {
-            p.sendMessage(MiniMessage.miniMessage().deserialize("<!italic><grey>[<#E02D2D>D<#CA2525>U<#B31D1D>N<#9D1616>G<#860E0E>I<#700606>N<grey>]<white> - <dark_red><bold>Dev Broadcast: <!bold><grey>" + message));
+        for (OfflinePlayer p : DEBUG_PLAYER_LIST) {
+            if (p.getPlayer() != null)  p.getPlayer().sendMessage(MiniMessage.miniMessage().deserialize(Dungin.PREFIX + " <dark_red><bold>Dev Broadcast: <!bold><grey>" + message));
         }
     }
+
+    public static void removeDebugPlayer(Player player) {
+        OfflinePlayer remove = null;
+        for (OfflinePlayer p : DEBUG_PLAYER_LIST) {
+            if (p.getPlayer().equals(player)) {
+                remove = p;
+            }
+        }
+        if (remove != null) DEBUG_PLAYER_LIST.remove(remove);
+    }
+
 
 }
 

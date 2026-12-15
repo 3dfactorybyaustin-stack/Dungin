@@ -2,8 +2,9 @@ package org.Omaresz.dungin;
 
 import org.Omaresz.dungin.backend.DunginFiles;
 import org.Omaresz.dungin.commands.AddModSpawnerCommand;
-import org.Omaresz.dungin.commands.CTLCommands;
 import org.Omaresz.dungin.backend.Listeners;
+import org.Omaresz.dungin.commands.CTLBukkitCommand;
+import org.bukkit.command.CommandExecutor;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -27,6 +28,8 @@ public final class Dungin extends JavaPlugin {
     public static Plugin plugin = null;
 
 
+    public static final String PREFIX = "<!italic><grey>[<#E02D2D>D<#CA2525>U<#B31D1D>N<#9D1616>G<#860E0E>I<#700606>N<grey>]<white> -";
+
 
 
 
@@ -37,13 +40,12 @@ public final class Dungin extends JavaPlugin {
         plugin = this;
         DunginFiles.initFile();
         DunginFiles.loadFile();
-
+        getLogger().info("Dungin onEnable ran");
         //ImportiantMethods.buildSpawnerTicks(this);
         DungeonMobs.oneTimeSetup(this);
         this.getServer().getPluginManager().registerEvents(new Listeners(), this);
+        getCommand("dunginctl").setExecutor(new CTLBukkitCommand());
         this.registerCommand("createSpawner", new AddModSpawnerCommand());
-        this.registerCommand("dunginctl", new CTLCommands());
-        this.registerCommand("dctl", new CTLCommands());
         MobSpawner.MobSpawnerDelay();
 
     }

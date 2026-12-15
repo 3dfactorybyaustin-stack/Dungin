@@ -1,5 +1,6 @@
 package org.Omaresz.dungin.backend;
 
+import com.sun.source.tree.ImportTree;
 import org.Omaresz.dungin.Dungin;
 import org.Omaresz.dungin.MobSpawner;
 import org.bukkit.Bukkit;
@@ -76,11 +77,11 @@ public class DunginFiles {
         //Debug Players
 
         List<String> playerList = new ArrayList<>();
-        for (Player p : ImportiantMethods.DEBUG_PLAYER_LIST) {
+        for (OfflinePlayer p : ImportiantMethods.DEBUG_PLAYER_LIST) {
             playerList.add(p.getUniqueId().toString());
         }
 
-        debugPlayerListYML.set("", playerList);
+        debugPlayerListYML.set("debugPlayerList", playerList);
 
 
         objectListYML.save(objectList);
@@ -106,6 +107,11 @@ public class DunginFiles {
         }
 
         //Debug Players
+
+
+        for (String s : debugPlayerListYML.getStringList("debugPlayerList")) {
+            ImportiantMethods.DEBUG_PLAYER_LIST.add(Bukkit.getOfflinePlayer(UUID.fromString(s)));
+        }
     }
 
 

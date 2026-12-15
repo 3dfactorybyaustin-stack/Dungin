@@ -17,7 +17,8 @@ public class MobSpawner {
     private List<UUID> mobList = new ArrayList<>();
     private boolean spawning = false;
 
-    private static List<String> TYPE_LIST = List.of("static", "normal");
+    public static final List<String> TYPE_LIST = List.of("static", "normal");
+    public static final List<String> OPERATIONLIST = List.of("purge");
 
     public static Map<String, MobSpawner> SPAWNER_MAP = new HashMap<>();
 
@@ -84,6 +85,7 @@ public class MobSpawner {
     public String getId() {
         return id;
     }
+
     public List<UUID> getMobList() {
         return mobList;
     }
@@ -103,14 +105,23 @@ public class MobSpawner {
         active = false;
         ImportiantMethods.dunginDevBroadcast("Object Deactivated - <green>" + id);
     }
+
     public void spawningTrue() {
         spawning = true;
     }
+
     public void spawningFalse() {
         spawning = false;
     }
+
     public boolean getSpawning() {
         return spawning;
+    }
+
+    public void remove() {
+        Dungin.MOD_SPAWNER_LIST.remove(this);
+        SPAWNER_MAP.remove(this);
+        ImportiantMethods.NAMESPACE.remove(id);
     }
 
     public static List<String> getTypeList() {
@@ -128,6 +139,13 @@ public class MobSpawner {
             if (mob.getPersistentDataContainer().has(DungeonMobs.DUNGEON_MOB_SPAWNER)) mob.remove();
         }
     }
+
+    public static void spawnAll(){
+        for (MobSpawner spawner : Dungin.MOD_SPAWNER_LIST) {
+            if (spawner.isActive()) spawner.spawn();
+        }
+    }
+
 /*
     public static void spawnDelayed(MobSpawner spawner) {
         if (spawner.checkMobListReady() && spawner.isActive()) {

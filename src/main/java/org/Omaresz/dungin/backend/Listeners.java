@@ -18,6 +18,7 @@ public class Listeners implements Listener {
         if (event.getEntity().getPersistentDataContainer().has(DungeonMobs.DUNGEON_MOB_SPAWNER)) {
             String s = event.getEntity().getPersistentDataContainer().get(DungeonMobs.DUNGEON_MOB_SPAWNER, PersistentDataType.STRING);
             MobSpawner spawner = MobSpawner.SPAWNER_MAP.get(s);
+            if (spawner == null) return;
             spawner.getMobList().remove(event.getEntity().getUniqueId());
 
             if (spawner.checkMobListReady() && spawner.isActive()) {
