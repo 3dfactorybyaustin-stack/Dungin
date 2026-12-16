@@ -1,4 +1,4 @@
-package org.Omaresz.dungin.commands;
+package org.Omaresz.dungin.depricated;
 
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -15,6 +15,8 @@ import java.util.List;
 
 public class AddModSpawnerCommand implements BasicCommand {
 
+
+    //DEPRICATED METHOD
 
     @Override
     public void execute(CommandSourceStack commandSourceStack, String[] args) {
@@ -41,11 +43,11 @@ public class AddModSpawnerCommand implements BasicCommand {
     @Override
     public List<String> suggest(CommandSourceStack source, String[] args) {
         switch (args.length) {
-            case 0: return List.of("name");
+            case 0, 1: return List.of("name");
             case 2: return DungeonMobs.getMobList();
             case 3: return MobSpawner.getTypeList();
             case 4: return List.of("spawnCount");
+            default: return List.of("name");
         }
-        return List.of("");
     }
 }

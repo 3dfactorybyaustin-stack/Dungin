@@ -37,6 +37,7 @@ public class MobSpawner {
         SPAWNER_MAP.put(id, this);
         if (onCreate) this.spawn();
         else delayList.add(this);
+        ImportiantMethods.dunginDevBroadcast("spawner object created - <green>" + this.id);
     }
 
     public void spawn() {

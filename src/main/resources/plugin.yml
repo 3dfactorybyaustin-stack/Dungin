@@ -8,5 +8,10 @@ commands:
     aliases: [dctl]
     permission: dungin.admin
     permission-message: screw you
-
+  addmobspawner:
+    aliases: [addspawner, createspawner, createmobspawner]
+    permission: dungin.admin
+  addteleporter:
+    aliases: [createteleporter]
+    permission: dungin.admin
 load: POSTWORLD

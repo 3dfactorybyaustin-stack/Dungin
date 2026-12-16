@@ -20,6 +20,7 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 0) return false;
         if (args[0].equals("deactivate")) {
             if (ImportiantMethods.NAMESPACE.contains(args[1])) {
                 ImportiantMethods.deactivateObject(args[1]);

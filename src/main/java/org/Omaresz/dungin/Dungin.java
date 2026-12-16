@@ -1,10 +1,10 @@
 package org.Omaresz.dungin;
 
 import org.Omaresz.dungin.backend.DunginFiles;
-import org.Omaresz.dungin.commands.AddModSpawnerCommand;
 import org.Omaresz.dungin.backend.Listeners;
+import org.Omaresz.dungin.commands.AddMobSpawnerBukkitCommand;
+import org.Omaresz.dungin.commands.AddTeleporterBukkitCommand;
 import org.Omaresz.dungin.commands.CTLBukkitCommand;
-import org.bukkit.command.CommandExecutor;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -24,6 +24,7 @@ public final class Dungin extends JavaPlugin {
 
 
     public static final List<MobSpawner> MOD_SPAWNER_LIST = new ArrayList<>();
+    public static final List<Teleporter> TELEPORTER_LIST = new ArrayList<>();
 
     public static Plugin plugin = null;
 
@@ -45,7 +46,8 @@ public final class Dungin extends JavaPlugin {
         DungeonMobs.oneTimeSetup(this);
         this.getServer().getPluginManager().registerEvents(new Listeners(), this);
         getCommand("dunginctl").setExecutor(new CTLBukkitCommand());
-        this.registerCommand("createSpawner", new AddModSpawnerCommand());
+        getCommand("addmobspawner").setExecutor(new AddMobSpawnerBukkitCommand());
+        getCommand("addteleporter").setExecutor(new AddTeleporterBukkitCommand());
         MobSpawner.MobSpawnerDelay();
 
     }

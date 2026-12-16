@@ -4,11 +4,13 @@ package org.Omaresz.dungin.backend;
 import org.Omaresz.dungin.DungeonMobs;
 import org.Omaresz.dungin.Dungin;
 import org.Omaresz.dungin.MobSpawner;
+import org.Omaresz.dungin.Teleporter;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.persistence.PersistentDataType;
 
 public class Listeners implements Listener {
@@ -31,6 +33,15 @@ public class Listeners implements Listener {
                     }, 60);
                 }
             }
+        }
+    }
+
+    @EventHandler
+    public void onPlayerMove(PlayerMoveEvent event) {
+        ImportiantMethods.broadcast("test");
+        for (Teleporter obj : Dungin.TELEPORTER_LIST) {
+            if (event.getTo().distance(obj.getLoc1()) < obj.getLocSize1() || !(event.getFrom().distance(obj.getLoc1()) < obj.getLocSize1())) obj.found1(event.getPlayer());
+            else if (event.getTo().distance(obj.getLoc2()) < obj.getLocSize2() || !(event.getFrom().distance(obj.getLoc2()) < obj.getLocSize2())) obj.found2(event.getPlayer());
         }
     }
 }
