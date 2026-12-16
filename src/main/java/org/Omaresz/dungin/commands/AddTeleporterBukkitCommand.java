@@ -14,7 +14,7 @@ import java.util.List;
 public class AddTeleporterBukkitCommand implements TabExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        new Teleporter(((Player) sender).getLocation().clone(), ((Player) sender).getLocation().clone().add(3, 0, 3));
+        new Teleporter(args[0], ((Player) sender).getLocation().clone(), ((Player) sender).getLocation().clone().add(3, 0, 3));
         return false;
     }
 

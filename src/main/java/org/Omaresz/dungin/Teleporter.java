@@ -22,11 +22,12 @@ public class Teleporter {
     private List<Player> cooldownList = new ArrayList<>();
     private String effects;
     private int effectsID;
+    private String id;
 
 
     private static List<Integer> effectsIdList = new ArrayList<>();
 
-    public Teleporter(Location loc1, Location loc2) {
+    public Teleporter(String id, Location loc1, Location loc2) {
         this.loc1 = loc1;
         this.loc2 = loc2;
         locSize1 = 1;
@@ -38,6 +39,9 @@ public class Teleporter {
         Dungin.TELEPORTER_LIST.add(this);
         active = true;
         buildTeleporterParticles();
+        this.id = id;
+        ImportiantMethods.NAMESPACE.add(id);
+        ImportiantMethods.OBJECT_MAP.put(id, this);
 
     }
 
@@ -52,11 +56,17 @@ public class Teleporter {
     public String getEffects() { return effects; }
     public int getEffectsID() { return effectsID; }
 
+    public boolean isActive() { return active; }
+
+
 
 
     //set methods
 
     public void setEffectsID(int id) { effectsID = id; }
+
+    public void activate() { active = true; }
+    public void deactivate() { active = false; }
 
 
     //function methods
@@ -71,7 +81,13 @@ public class Teleporter {
 
     }
 
-
+    public void remove() {
+        Dungin.TELEPORTER_LIST.remove(this);
+        ImportiantMethods.OBJECT_MAP.remove(this);
+        ImportiantMethods.NAMESPACE.remove(id);
+        active = false;
+        effectsID = -1;
+    }
 
 
 
@@ -112,6 +128,8 @@ public class Teleporter {
         effectsIdList.add(temp);
         return temp;
     }
+
+
 
 
 }

@@ -3,6 +3,7 @@ package org.Omaresz.dungin.backend;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.Omaresz.dungin.Dungin;
 import org.Omaresz.dungin.MobSpawner;
+import org.Omaresz.dungin.Teleporter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
@@ -84,9 +85,13 @@ public class ImportiantMethods {
     }
     public static void removeObject(String id) {
         if (OBJECT_MAP.containsKey(id)) {
-            MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
-            obj.remove();
-            dunginDevBroadcast("object removed - <green>" + id);
+            if (OBJECT_MAP.get(id) instanceof MobSpawner) {
+                ((MobSpawner) OBJECT_MAP.get(id)).remove();
+                dunginDevBroadcast("object removed - <green>" + id);
+            } else if (OBJECT_MAP.get(id) instanceof Teleporter) {
+                ((Teleporter) OBJECT_MAP.get(id)).remove();
+                dunginDevBroadcast("object removed - <green>" + id);
+            }
         }
         else dunginDevBroadcast("object removal failed - <red>" + id);
     }

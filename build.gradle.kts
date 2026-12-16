@@ -32,3 +32,6 @@ tasks {
         }
     }
 }
+base {
+    archivesName.set("Dungin")
+}
