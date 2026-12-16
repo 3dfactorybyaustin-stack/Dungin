@@ -1,12 +1,14 @@
 package org.Omaresz.dungin.backend;
 
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.Omaresz.dungin.DungeonMobs;
 import org.Omaresz.dungin.Dungin;
 import org.Omaresz.dungin.MobSpawner;
 import org.Omaresz.dungin.Teleporter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
@@ -94,6 +96,56 @@ public class ImportiantMethods {
             }
         }
         else dunginDevBroadcast("object removal failed - <red>" + id);
+    }
+
+    public static void editObject(String id, String value, String arg1, String arg2, Player p) {
+        if (!NAMESPACE.contains(id)){
+            dunginDevBroadcast("edit operation failed (no namespace entry) - <red>" + id);
+            return;
+        }
+        if (OBJECT_MAP.get(id) instanceof MobSpawner){
+            MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
+            if (!MobSpawner.editList.contains(value)){
+                dunginDevBroadcast("edit operation failed (invalid operation '<red>" + value + "<grey>' - <red>" + id);
+                return;
+            }
+            if (value.equals("spawnCount")) {
+                if (arg1.equals("")) {
+                    dunginDevBroadcast("edit operation failed (invalid arguments) - <red>" + id);
+                    return;
+                }
+
+                try {
+                    obj.setSpawnCount(Integer.valueOf(arg1));
+                    return;
+                } catch (NumberFormatException e) {
+                    dunginDevBroadcast("edit operation failed (invalid arguments) - <red>" + id);
+                    return;
+                }
+            } else if (value.equals("location")) {
+                obj.setLocation(p.getLocation());
+            } else if (value.equals("entity")) {
+                if (arg1.equals("") || !DungeonMobs.getMobList().contains(arg1)) {
+                    dunginDevBroadcast("edit operation failed (invalid arguments) - <red>" + id);
+                    return;
+                }
+                obj.setEntity(arg1);
+            }
+        } else if (OBJECT_MAP.get(id) instanceof Teleporter) {
+            Teleporter obj = (Teleporter) OBJECT_MAP.get(id);
+            if (value.equals("location1")) {
+                obj.setLocation1(p.getLocation());
+            } else if (value.equals("setLocation2")) {
+                obj.setLocation2(p.getLocation());
+            }
+
+        }
+    }
+
+    public static List<String> getEditList(Object obj) {
+        if (obj instanceof MobSpawner) return MobSpawner.editList;
+        else if (obj instanceof Teleporter) return Teleporter.editList;
+        return List.of("");
     }
 
     public static void dunginMessage(Player p, String message, String type) {

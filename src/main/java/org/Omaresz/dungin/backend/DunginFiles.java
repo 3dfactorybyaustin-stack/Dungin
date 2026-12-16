@@ -103,7 +103,7 @@ public class DunginFiles {
 
         Dungin.MOD_SPAWNER_LIST.clear();
         for (int i = 0; i < idList.size(); i++) {
-            Dungin.MOD_SPAWNER_LIST.add(new MobSpawner(idList.get(i), locationList.get(i), entityList.get(i), typeList.get(i), spawnCountList.get(i), false));
+            new MobSpawner(idList.get(i), locationList.get(i), entityList.get(i), typeList.get(i), spawnCountList.get(i), false);
         }
 
         //Debug Players

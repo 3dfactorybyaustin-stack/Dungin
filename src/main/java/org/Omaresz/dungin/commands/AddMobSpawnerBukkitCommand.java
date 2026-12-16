@@ -28,11 +28,11 @@ public class AddMobSpawnerBukkitCommand implements TabCompleter, TabExecutor {
                 return false;
             }
             Location loc = ((Player) sender).getLocation();
-            Dungin.MOD_SPAWNER_LIST.add(new MobSpawner(args[0], new Location(DungeonMobs.baseWorld,
+            new MobSpawner(args[0], new Location(DungeonMobs.baseWorld,
                     loc.getX(),
                     loc.getY(),
                     loc.getZ()
-            ), args[1], args[2], Integer.parseInt(args[3]), true));
+            ), args[1], args[2], Integer.parseInt(args[3]), true);
             //ImportiantMethods.buildSpawnerTicks(JavaPlugin.getPlugin(Dungin.class));
             ImportiantMethods.dunginMessage((Player) sender, "created '<gray>" + args[0] + "<green>' spawner object", "success");
         }

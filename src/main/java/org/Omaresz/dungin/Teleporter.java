@@ -15,8 +15,7 @@ public class Teleporter {
     private Location loc2;
     private double locSize1;
     private double locSize2;
-    private String locType1;
-    private String locType2;
+    private String type;
     private boolean saveVelocity;
     private boolean active;
     private List<Player> cooldownList = new ArrayList<>();
@@ -27,13 +26,14 @@ public class Teleporter {
 
     private static List<Integer> effectsIdList = new ArrayList<>();
 
+    public static List<String> editList = List.of("location1", "location2", "size1", "size2", "type", "savevelocity", "effects");
+
     public Teleporter(String id, Location loc1, Location loc2) {
         this.loc1 = loc1;
         this.loc2 = loc2;
         locSize1 = 1;
         locSize2 = 1;
-        locType1 = "normal";
-        locType2 = "normal";
+        type = "normal";
         saveVelocity = false;
         effects = "basic";
         Dungin.TELEPORTER_LIST.add(this);
@@ -42,7 +42,16 @@ public class Teleporter {
         this.id = id;
         ImportiantMethods.NAMESPACE.add(id);
         ImportiantMethods.OBJECT_MAP.put(id, this);
+    }
 
+    public Teleporter(String id, Location loc1) {
+        this.loc1 = loc1;
+        locSize1 = 1;
+        locSize2 = 1;
+        type = "normal";
+        saveVelocity = false;
+        effects = "basic";
+        active = false;
     }
 
 
@@ -68,6 +77,30 @@ public class Teleporter {
     public void activate() { active = true; }
     public void deactivate() { active = false; }
 
+    public void build() {
+        if (Dungin.TELEPORTER_LIST.contains(this)) Dungin.TELEPORTER_LIST.add(this);
+        ImportiantMethods.dunginDevBroadcast("object built - <green>" + id);
+    }
+
+    public void setLocation1(Location loc) {
+        loc1 = loc;
+        ImportiantMethods.dunginDevBroadcast("object location1 edited - <green>" + id + "<grey> (" + loc.getX() + ", " + loc.getY() + ", " + loc.getZ() + ")");
+    }
+
+    public void setLocation2(Location loc) {
+        loc2 = loc;
+        ImportiantMethods.dunginDevBroadcast("object location2 edited - <green>" + id + "<grey> (" + loc.getX() + ", " + loc.getY() + ", " + loc.getZ() + ")");
+    }
+
+    public void setLocSize1(double size) {
+        ImportiantMethods.dunginDevBroadcast("object locationSize2 edited - <green>" + id + "<grey> (" + locSize1 + " -> " + size + ")");
+        locSize1 = size;
+    }
+
+    public void setLocSize2(double size) {
+        ImportiantMethods.dunginDevBroadcast("object locationSize2 edited - <green>" + id + "<grey> (" + locSize1 + " -> " + size + ")");
+        locSize2 = size;
+    }
 
     //function methods
     public void found1(Player p) {

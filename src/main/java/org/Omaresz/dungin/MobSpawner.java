@@ -21,6 +21,8 @@ public class MobSpawner {
     public static final List<String> OPERATIONLIST = List.of("purge");
 
     public static Map<String, MobSpawner> SPAWNER_MAP = new HashMap<>();
+    public static final List<String> editList = List.of("location", "spawnCount", "entity");
+
 
     private static final List<MobSpawner> delayList = new ArrayList<>();
 
@@ -34,6 +36,7 @@ public class MobSpawner {
         this.spawnCount = spawnCount;
         ImportiantMethods.NAMESPACE.add(id);
         ImportiantMethods.OBJECT_MAP.put(id, this);
+        Dungin.MOD_SPAWNER_LIST.add(this);
         SPAWNER_MAP.put(id, this);
         if (onCreate) this.spawn();
         else delayList.add(this);
@@ -93,6 +96,21 @@ public class MobSpawner {
 
     public void addMob(Mob mob) {
         mobList.add(mob.getUniqueId());
+    }
+
+    public void setEntity(String s) {
+        ImportiantMethods.dunginDevBroadcast("object edited - <green>" + id + "<grey> entity (" + entity + " -> " + s + ")");
+        entity = s;
+    }
+
+    public void setLocation(Location l) {
+        ImportiantMethods.dunginDevBroadcast("object edited - <green>" + id + "<grey> location");
+        loc = l;
+    }
+
+    public void setSpawnCount(int i) {
+        ImportiantMethods.dunginDevBroadcast("object edited - <green>" + id + "<grey> spawnCount (" + this.getSpawnCount() + " -> " + i + ")");
+        spawnCount = i;
     }
 
     public void activate() {

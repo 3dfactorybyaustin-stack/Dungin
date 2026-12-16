@@ -92,13 +92,47 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
                     MobSpawner.spawnAll();
                 } else ImportiantMethods.dunginMessage((Player) sender, "Unknown operation", "warn");
             } else ImportiantMethods.dunginMessage((Player) sender, "No operation specified", "warn");
-        } else if (args[0].equals("remove")) {
+        }
+
+
+
+        else if (args[0].equals("remove")) {
             if (args.length > 0) {
                 if (ImportiantMethods.NAMESPACE.contains(args[1])) {
                     ImportiantMethods.removeObject(args[1]);
                     ImportiantMethods.dunginMessage((Player) sender, "Object removed and namespace entry opened", "success");
                 } else ImportiantMethods.dunginMessage((Player) sender, "Unknown object", "warn");
             } else ImportiantMethods.dunginMessage((Player) sender, "Object not specified", "warn");
+        }
+
+        // attempting to write more readable code
+        else if (args[0].equals("edit")){
+            if (!(args.length > 1)) {
+                ImportiantMethods.dunginMessage((Player) sender, "Object not specified", "warn");
+                return false;
+            }
+            if (!ImportiantMethods.NAMESPACE.contains(args[1])) {
+                ImportiantMethods.dunginMessage((Player) sender, "Unknown object", "warn");
+                return false;
+            }
+            if (!(args.length > 2)) {
+                ImportiantMethods.dunginMessage((Player) sender, "No operation specified", "warn");
+                return false;
+            }
+            String arg1;
+            String arg2;
+            if (args.length > 4) {
+                arg1 = args[3];
+                arg2 = args[4];
+            } else if (args.length > 3){
+                arg1 = args[3];
+                arg2 = "";
+            } else {
+                arg1 = "";
+                arg2 = "";
+            }
+            ImportiantMethods.editObject(args[1], args[2], arg1, arg2, (Player) sender);
+
         }
         return true;
     }
@@ -107,14 +141,27 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
         if (args.length == 0 || args.length == 1) {
-            return List.of("activate", "deactivate", "save", "toggledebug", "status", "load", "spawners", "remove");
-        } else if (args.length == 2){
+            return List.of("activate", "deactivate", "save", "toggledebug", "status", "load", "spawners", "remove", "edit");
+        }
+        else if (args[0].equals("edit")) {
+            if (args.length == 2) return ImportiantMethods.NAMESPACE;
+            else if (args.length == 3) return ImportiantMethods.getEditList(ImportiantMethods.OBJECT_MAP.get(args[1]));
+
+        }
+
+        else if (args.length == 2){
+
+
             if (args[0].equals("deactivate") || args[0].equals("activate") || args[0].equals("remove")) {
                 return ImportiantMethods.NAMESPACE;
-            } else if (args[0].equals("spawners")) {
+            }
+
+
+            else if (args[0].equals("spawners")) {
                 return MobSpawner.OPERATIONLIST;
             }
         }
+
         return List.of("");
         }
     }
