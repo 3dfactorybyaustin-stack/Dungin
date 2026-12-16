@@ -38,10 +38,9 @@ public class Listeners implements Listener {
 
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
-        ImportiantMethods.broadcast("test");
         for (Teleporter obj : Dungin.TELEPORTER_LIST) {
-            if (event.getTo().distance(obj.getLoc1()) < obj.getLocSize1() || !(event.getFrom().distance(obj.getLoc1()) < obj.getLocSize1())) obj.found1(event.getPlayer());
-            else if (event.getTo().distance(obj.getLoc2()) < obj.getLocSize2() || !(event.getFrom().distance(obj.getLoc2()) < obj.getLocSize2())) obj.found2(event.getPlayer());
+            if (event.getTo().distance(obj.getLoc1()) < obj.getLocSize1() && !(event.getFrom().distance(obj.getLoc1()) < obj.getLocSize1())) obj.found1(event.getPlayer());
+            else if (event.getTo().distance(obj.getLoc2()) < obj.getLocSize2() && !(event.getFrom().distance(obj.getLoc2()) < obj.getLocSize2())) obj.found2(event.getPlayer());
         }
     }
 }

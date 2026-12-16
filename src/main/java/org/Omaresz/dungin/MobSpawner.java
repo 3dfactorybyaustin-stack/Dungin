@@ -50,7 +50,7 @@ public class MobSpawner {
                 temp = ImportiantMethods.getHighestInRange(temp.clone(), 10);
                 if (!(temp == null)) {
                     temp.add(0.5, 1, 0.5);
-                    DungeonMobs.spawnDungeonMob(temp, "basicZombie", this);
+                    DungeonMobs.spawnDungeonMob(temp, entity, this);
                 }
             }
         }
@@ -93,7 +93,6 @@ public class MobSpawner {
 
     public void addMob(Mob mob) {
         mobList.add(mob.getUniqueId());
-        ImportiantMethods.broadcast("added " + mob.toString());
     }
 
     public void activate() {
@@ -123,6 +122,7 @@ public class MobSpawner {
         Dungin.MOD_SPAWNER_LIST.remove(this);
         SPAWNER_MAP.remove(this);
         ImportiantMethods.NAMESPACE.remove(id);
+        active = false;
     }
 
     public static List<String> getTypeList() {
@@ -140,6 +140,7 @@ public class MobSpawner {
             if (mob.getPersistentDataContainer().has(DungeonMobs.DUNGEON_MOB_SPAWNER)) mob.remove();
         }
     }
+
 
     public static void spawnAll(){
         for (MobSpawner spawner : Dungin.MOD_SPAWNER_LIST) {

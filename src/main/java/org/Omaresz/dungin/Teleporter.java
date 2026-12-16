@@ -1,7 +1,9 @@
 package org.Omaresz.dungin;
 
 import org.Omaresz.dungin.backend.ImportiantMethods;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -19,6 +21,10 @@ public class Teleporter {
     private boolean active;
     private List<Player> cooldownList = new ArrayList<>();
     private String effects;
+    private int effectsID;
+
+
+    private static List<Integer> effectsIdList = new ArrayList<>();
 
     public Teleporter(Location loc1, Location loc2) {
         this.loc1 = loc1;
@@ -30,6 +36,9 @@ public class Teleporter {
         saveVelocity = false;
         effects = "basic";
         Dungin.TELEPORTER_LIST.add(this);
+        active = true;
+        buildTeleporterParticles();
+
     }
 
 
@@ -40,23 +49,69 @@ public class Teleporter {
     public double getLocSize1(){ return locSize1; }
     public double getLocSize2(){ return locSize2; }
 
+    public String getEffects() { return effects; }
+    public int getEffectsID() { return effectsID; }
 
 
 
+    //set methods
+
+    public void setEffectsID(int id) { effectsID = id; }
 
 
     //function methods
     public void found1(Player p) {
         ImportiantMethods.broadcast("found1");
-        p.getLocation().set(loc2.getX(), loc2.getY(), loc2.getZ());
+        p.teleport(loc2.setDirection(p.getLocation().getDirection()));
     }
 
     public void found2(Player p) {
         ImportiantMethods.broadcast("found2");
+        p.teleport(loc1.setDirection(p.getLocation().getDirection()));
 
     }
 
 
+
+
+
+
+
+
+
+
+
+
+    // class methods
+    public static void buildTeleporterParticles() {
+        for (Teleporter obj : Dungin.TELEPORTER_LIST) {
+            obj.setEffectsID(getNewId());
+            final int taskID = obj.getEffectsID();
+            if (obj.getEffects().equals("basic")) {
+                Bukkit.getScheduler().runTaskTimer(Dungin.plugin, task -> {
+
+                    Particle.END_ROD.builder().location(obj.getLoc1().clone().add(0, 1, 0)).extra(0.1).spawn();
+                    Particle.END_ROD.builder().location(obj.getLoc2().clone().add(0, 1, 0)).extra(0.1).spawn();
+
+
+                    if (obj.getEffectsID() != taskID) {
+                        effectsIdList.remove(taskID);
+                        task.cancel();
+                    }
+                }, 0, 2);
+            }
+        }
+    }
+
+    public static int getNewId() {
+        int temp = 0;
+        while (effectsIdList.contains(temp)) {
+            temp++;
+        }
+        ImportiantMethods.broadcast(temp + "");
+        effectsIdList.add(temp);
+        return temp;
+    }
 
 
 }

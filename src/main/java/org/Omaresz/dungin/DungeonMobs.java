@@ -41,7 +41,7 @@ public class DungeonMobs {
                 mob.customName(MiniMessage.miniMessage().deserialize("<red><!italic>Zombie"));
                 mob.getPersistentDataContainer().set(DUNGEON_MOB, PersistentDataType.STRING, "basicZombie");
                 mob.getPersistentDataContainer().set(DUNGEON_MOB_SPAWNER, PersistentDataType.STRING, spawner.getId());
-                mob.setShouldBurnInDay(false);
+                mob.setShouldBurnInDay(true);
                 spawner.addMob(mob);
 
             });
@@ -52,7 +52,8 @@ public class DungeonMobs {
                 mob.setRiptiding(true);
                 mob.getEquipment().clear();
                 mob.getEquipment().setHelmet(new ItemStack(Material.ACACIA_BOAT));
-                mob.setShouldBurnInDay(false);
+                mob.setShouldBurnInDay(true);
+                mob.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(2);
                 spawner.addMob(mob);
 
             });
