@@ -136,6 +136,11 @@ public class MobSpawner {
         return spawning;
     }
 
+    public void build() {
+        if (!Dungin.MOD_SPAWNER_LIST.contains(this)) Dungin.MOD_SPAWNER_LIST.add(this);
+        ImportiantMethods.dunginDevBroadcast("object built - <green>" + id);
+    }
+
     public void remove() {
         Dungin.MOD_SPAWNER_LIST.remove(this);
         SPAWNER_MAP.remove(this);

@@ -133,6 +133,10 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
             }
             ImportiantMethods.editObject(args[1], args[2], arg1, arg2, (Player) sender);
 
+        } else if (args[0].equals("build")) {
+            if (ImportiantMethods.NAMESPACE.contains(args[1])) {
+                ImportiantMethods.buildObject(args[1]);
+            }
         }
         return true;
     }
@@ -141,7 +145,7 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
         if (args.length == 0 || args.length == 1) {
-            return List.of("activate", "deactivate", "save", "toggledebug", "status", "load", "spawners", "remove", "edit");
+            return List.of("activate", "deactivate", "save", "toggledebug", "status", "load", "spawners", "remove", "edit", "build");
         }
         else if (args[0].equals("edit")) {
             if (args.length == 2) return ImportiantMethods.NAMESPACE;
@@ -152,7 +156,7 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
         else if (args.length == 2){
 
 
-            if (args[0].equals("deactivate") || args[0].equals("activate") || args[0].equals("remove")) {
+            if (args[0].equals("deactivate") || args[0].equals("activate") || args[0].equals("remove") || args[0].equals("build")) {
                 return ImportiantMethods.NAMESPACE;
             }
 

@@ -52,6 +52,8 @@ public class Teleporter {
         saveVelocity = false;
         effects = "basic";
         active = false;
+        ImportiantMethods.NAMESPACE.add(id);
+        ImportiantMethods.OBJECT_MAP.put(id, this);
     }
 
 
@@ -78,7 +80,7 @@ public class Teleporter {
     public void deactivate() { active = false; }
 
     public void build() {
-        if (Dungin.TELEPORTER_LIST.contains(this)) Dungin.TELEPORTER_LIST.add(this);
+        if (!Dungin.TELEPORTER_LIST.contains(this)) Dungin.TELEPORTER_LIST.add(this);
         ImportiantMethods.dunginDevBroadcast("object built - <green>" + id);
     }
 
@@ -103,6 +105,7 @@ public class Teleporter {
     }
 
     //function methods
+
     public void found1(Player p) {
         ImportiantMethods.broadcast("found1");
         p.teleport(loc2.setDirection(p.getLocation().getDirection()));

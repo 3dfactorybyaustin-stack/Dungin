@@ -97,6 +97,19 @@ public class ImportiantMethods {
         }
         else dunginDevBroadcast("object removal failed - <red>" + id);
     }
+    public static void buildObject(String id) {
+        if (!OBJECT_MAP.containsKey(id)) dunginDevBroadcast("object build failed - <red>" + id);
+
+        if (OBJECT_MAP.get(id) instanceof MobSpawner) {
+            MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
+            obj.build();
+        } else if (OBJECT_MAP.get(id) instanceof Teleporter) {
+            Teleporter obj = (Teleporter) OBJECT_MAP.get(id);
+            obj.build();
+        }
+
+
+    }
 
     public static void editObject(String id, String value, String arg1, String arg2, Player p) {
         if (!NAMESPACE.contains(id)){

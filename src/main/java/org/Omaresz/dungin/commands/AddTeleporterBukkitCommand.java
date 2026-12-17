@@ -1,6 +1,7 @@
 package org.Omaresz.dungin.commands;
 
 import org.Omaresz.dungin.Teleporter;
+import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
@@ -14,7 +15,18 @@ import java.util.List;
 public class AddTeleporterBukkitCommand implements TabExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        new Teleporter(args[0], ((Player) sender).getLocation().clone(), ((Player) sender).getLocation().clone().add(3, 0, 3));
+        Player p = ((Player) sender);
+        if (args.length == 0) {
+          ImportiantMethods.dunginMessage(p, "ID not specified", "warn");
+          return false;
+        }
+        if (args.length == 1) {
+            new Teleporter(args[0], p.getLocation());
+            ImportiantMethods.dunginMessage(p, "created '<gray>" + args[0] + "<green>' teleporter object", "success");
+
+        }
+
+
         return false;
     }
 
