@@ -19,6 +19,7 @@ import java.util.List;
 public class AddMobSpawnerBukkitCommand implements TabCompleter, TabExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
+
         if (args.length > 2) {
             if (ImportiantMethods.NAMESPACE.contains(args[0])){
                 ImportiantMethods.dunginMessage((Player) (sender), "object id already in namespace", "warn");
@@ -42,6 +43,10 @@ public class AddMobSpawnerBukkitCommand implements TabCompleter, TabExecutor {
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
+        if (args.length > 0){
+            if (ImportiantMethods.NAMESPACE.contains(args[0])) ((Player) sender).sendActionBar(MiniMessage.miniMessage().deserialize("<red>ID Already In NameSpace"));
+            else ((Player) sender).sendActionBar(MiniMessage.miniMessage().deserialize("<green>ID Available"));
+        }
         switch (args.length) {
             case 0: return List.of("name");
             case 2: return DungeonMobs.getMobList();

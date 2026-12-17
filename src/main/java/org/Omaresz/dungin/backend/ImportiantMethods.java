@@ -79,8 +79,14 @@ public class ImportiantMethods {
 
     public static boolean getStatus(String id) {
         if (OBJECT_MAP.containsKey(id)) {
-            MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
-            return obj.isActive();
+            if (OBJECT_MAP.get(id) instanceof MobSpawner) {
+                MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
+                return obj.isActive();
+
+            } else if (OBJECT_MAP.get(id) instanceof Teleporter) {
+                Teleporter obj = (Teleporter) OBJECT_MAP.get(id);
+                return obj.isActive();
+            }
         }
         else dunginDevBroadcast("object status call failed - <red>" + id);
         return false;
@@ -116,6 +122,9 @@ public class ImportiantMethods {
             dunginDevBroadcast("edit operation failed (no namespace entry) - <red>" + id);
             return;
         }
+
+
+        // Mob Spawner Operations
         if (OBJECT_MAP.get(id) instanceof MobSpawner){
             MobSpawner obj = (MobSpawner) OBJECT_MAP.get(id);
             if (!MobSpawner.editList.contains(value)){
@@ -144,14 +153,35 @@ public class ImportiantMethods {
                 }
                 obj.setEntity(arg1);
             }
-        } else if (OBJECT_MAP.get(id) instanceof Teleporter) {
+        }
+
+
+        // Teleporter Operations
+        else if (OBJECT_MAP.get(id) instanceof Teleporter) {
+            //Arguments Check
+            if (List.of("size1", "size2", "type", "effects").contains(value) && arg1.equals("")){
+                ImportiantMethods.dunginDevBroadcast("edit operation failed (missing arguments) - <red>" + id);
+                return;
+            }
+
+
             Teleporter obj = (Teleporter) OBJECT_MAP.get(id);
             if (value.equals("location1")) {
                 obj.setLocation1(p.getLocation());
-            } else if (value.equals("setLocation2")) {
-                obj.setLocation2(p.getLocation());
+            } else if (value.equals("location2")) {
+                 obj.setLocation2(p.getLocation());
             }
 
+            else if (value.equals("size1")) {
+                obj.setLocSize1(Integer.parseInt(arg1));
+            } else if (value.equals("size2")) {
+                obj.setLocSize2(Integer.parseInt(arg1));
+            }
+
+
+            else if (value.equals("type")) {
+                obj.setType(arg1);
+            }
         }
     }
 

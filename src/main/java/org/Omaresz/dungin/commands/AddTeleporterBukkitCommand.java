@@ -1,5 +1,6 @@
 package org.Omaresz.dungin.commands;
 
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.Omaresz.dungin.Teleporter;
 import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.bukkit.command.Command;
@@ -32,7 +33,10 @@ public class AddTeleporterBukkitCommand implements TabExecutor, TabCompleter {
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-
-        return List.of();
+        if (args.length > 0){
+            if (ImportiantMethods.NAMESPACE.contains(args[0])) ((Player) sender).sendActionBar(MiniMessage.miniMessage().deserialize("<red>ID Already In NameSpace"));
+            else ((Player) sender).sendActionBar(MiniMessage.miniMessage().deserialize("<green>ID Available"));
+        }
+        return List.of("name");
     }
 }

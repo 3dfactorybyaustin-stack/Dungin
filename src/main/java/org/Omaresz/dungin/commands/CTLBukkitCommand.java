@@ -134,16 +134,28 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
             ImportiantMethods.editObject(args[1], args[2], arg1, arg2, (Player) sender);
 
         } else if (args[0].equals("build")) {
-            if (ImportiantMethods.NAMESPACE.contains(args[1])) {
-                ImportiantMethods.buildObject(args[1]);
+            if (args.length == 1) {
+                ImportiantMethods.dunginMessage((Player) sender, "object not specified", "warn");
+                return false;
             }
+            if (!ImportiantMethods.NAMESPACE.contains(args[1])) {
+                ImportiantMethods.dunginMessage((Player) sender, "unknown object", "warn");
+                return false;
+            }
+            ImportiantMethods.buildObject(args[1]);
+            ImportiantMethods.dunginMessage((Player) sender, "object built", "success");
         }
         return true;
     }
 
 
+
+
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
+        //if (args[0].equals("kill")) ((Player) sender).kill(); //yes this does work
+
+
         if (args.length == 0 || args.length == 1) {
             return List.of("activate", "deactivate", "save", "toggledebug", "status", "load", "spawners", "remove", "edit", "build");
         }
@@ -153,10 +165,10 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
 
         }
 
+        // namespace refreneces
         else if (args.length == 2){
 
-
-            if (args[0].equals("deactivate") || args[0].equals("activate") || args[0].equals("remove") || args[0].equals("build")) {
+        if (args[0].equals("deactivate") || args[0].equals("activate") || args[0].equals("remove") || args[0].equals("build") || args[0].equals("status")) {
                 return ImportiantMethods.NAMESPACE;
             }
 
@@ -164,6 +176,8 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
             else if (args[0].equals("spawners")) {
                 return MobSpawner.OPERATIONLIST;
             }
+
+
         }
 
         return List.of("");

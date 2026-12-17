@@ -5,6 +5,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerVelocityEvent;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,9 +18,7 @@ public class Teleporter {
     private double locSize1;
     private double locSize2;
     private String type;
-    private boolean saveVelocity;
     private boolean active;
-    private List<Player> cooldownList = new ArrayList<>();
     private String effects;
     private int effectsID;
     private String id;
@@ -28,13 +28,14 @@ public class Teleporter {
 
     public static List<String> editList = List.of("location1", "location2", "size1", "size2", "type", "savevelocity", "effects");
 
+    public static List<String> typeList = List.of("normal", "oneway");
+
     public Teleporter(String id, Location loc1, Location loc2) {
         this.loc1 = loc1;
         this.loc2 = loc2;
         locSize1 = 1;
         locSize2 = 1;
         type = "normal";
-        saveVelocity = false;
         effects = "basic";
         Dungin.TELEPORTER_LIST.add(this);
         active = true;
@@ -49,9 +50,9 @@ public class Teleporter {
         locSize1 = 1;
         locSize2 = 1;
         type = "normal";
-        saveVelocity = false;
         effects = "basic";
         active = false;
+        this.id = id;
         ImportiantMethods.NAMESPACE.add(id);
         ImportiantMethods.OBJECT_MAP.put(id, this);
     }
@@ -69,6 +70,8 @@ public class Teleporter {
 
     public boolean isActive() { return active; }
 
+    public String getType() { return type; }
+
 
 
 
@@ -79,10 +82,6 @@ public class Teleporter {
     public void activate() { active = true; }
     public void deactivate() { active = false; }
 
-    public void build() {
-        if (!Dungin.TELEPORTER_LIST.contains(this)) Dungin.TELEPORTER_LIST.add(this);
-        ImportiantMethods.dunginDevBroadcast("object built - <green>" + id);
-    }
 
     public void setLocation1(Location loc) {
         loc1 = loc;
@@ -104,14 +103,29 @@ public class Teleporter {
         locSize2 = size;
     }
 
+    public void setType(String type) {
+        if (!typeList.contains(type)){
+            ImportiantMethods.dunginDevBroadcast("edit operation failed (invalid arguments) - <red>" + id);
+            return;
+        }
+        this.type = type;
+    }
+
     //function methods
 
-    public void found1(Player p) {
-        ImportiantMethods.broadcast("found1");
-        p.teleport(loc2.setDirection(p.getLocation().getDirection()));
+    public void build() {
+        if (!Dungin.TELEPORTER_LIST.contains(this)) Dungin.TELEPORTER_LIST.add(this);
+        ImportiantMethods.dunginDevBroadcast("object built - <green>" + id);
+        active = true;
+        buildTeleporterParticles();
+    }
+    public void found1(Player p, Vector velocity) {
+            ImportiantMethods.broadcast("found1");
+            p.teleport(loc2.setDirection(p.getLocation().getDirection()));
     }
 
     public void found2(Player p) {
+        if (type.equals("oneway")) return;
         ImportiantMethods.broadcast("found2");
         p.teleport(loc1.setDirection(p.getLocation().getDirection()));
 
@@ -143,7 +157,7 @@ public class Teleporter {
                 Bukkit.getScheduler().runTaskTimer(Dungin.plugin, task -> {
 
                     Particle.END_ROD.builder().location(obj.getLoc1().clone().add(0, 1, 0)).extra(0.1).spawn();
-                    Particle.END_ROD.builder().location(obj.getLoc2().clone().add(0, 1, 0)).extra(0.1).spawn();
+                    if (!obj.getType().equals("oneway")) Particle.END_ROD.builder().location(obj.getLoc2().clone().add(0, 1, 0)).extra(0.1).spawn();
 
 
                     if (obj.getEffectsID() != taskID) {
