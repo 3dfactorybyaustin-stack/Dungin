@@ -1,6 +1,7 @@
 package org.Omaresz.dungin.commands;
 
 import org.Omaresz.dungin.MobSpawner;
+import org.Omaresz.dungin.Teleporter;
 import org.Omaresz.dungin.backend.DunginFiles;
 import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.bukkit.Bukkit;
@@ -162,6 +163,10 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
         else if (args[0].equals("edit")) {
             if (args.length == 2) return ImportiantMethods.NAMESPACE;
             else if (args.length == 3) return ImportiantMethods.getEditList(ImportiantMethods.OBJECT_MAP.get(args[1]));
+            else if (args.length == 4) {
+                if (args[3].equals("type")) return Teleporter.typeList;
+                else if (args[4].equals("effects")) ;
+            }
 
         }
 
