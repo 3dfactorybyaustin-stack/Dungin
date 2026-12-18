@@ -165,7 +165,7 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
             else if (args.length == 3) return ImportiantMethods.getEditList(ImportiantMethods.OBJECT_MAP.get(args[1]));
             else if (args.length == 4) {
                 if (args[3].equals("type")) return Teleporter.typeList;
-                else if (args[4].equals("effects")) ;
+                else if (args[3].equals("effects")) ;
             }
 
         }
