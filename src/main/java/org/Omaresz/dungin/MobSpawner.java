@@ -145,7 +145,7 @@ public class MobSpawner {
 
     public void purge() {
         for (UUID mob : mobList) {
-            Bukkit.getEntity(mob).remove();
+            if (Bukkit.getEntity(mob) != null) Bukkit.getEntity(mob).remove();
         }
     }
 
