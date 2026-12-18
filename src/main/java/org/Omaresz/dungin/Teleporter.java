@@ -113,7 +113,9 @@ public class Teleporter {
             ImportiantMethods.dunginDevBroadcast("edit operation failed (invalid arguments) - <red>" + id);
             return;
         }
+        ImportiantMethods.dunginDevBroadcast("object type edited - <green>" + id + "<grey> (" + this.type + " -> " + type + ")");
         this.type = type;
+
     }
 
     //function methods
