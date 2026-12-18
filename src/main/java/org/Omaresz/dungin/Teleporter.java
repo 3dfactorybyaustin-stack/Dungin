@@ -1,5 +1,6 @@
 package org.Omaresz.dungin;
 
+import io.papermc.paper.entity.TeleportFlag;
 import org.Omaresz.dungin.backend.ImportiantMethods;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -133,15 +134,16 @@ public class Teleporter {
         buildTeleporterParticles();
     }
     public void found1(Player p, Vector velocity) {
-            ImportiantMethods.broadcast("found1");
-            p.teleport(loc2.setDirection(p.getLocation().getDirection()));
+        ImportiantMethods.broadcast("found1");
+            ImportiantMethods.broadcast("true");
+            Bukkit.getScheduler().runTask(Dungin.plugin, task -> {p.teleport(loc2.setDirection(p.getLocation().getDirection()), TeleportFlag.Relative.VELOCITY_X, TeleportFlag.Relative.VELOCITY_Y, TeleportFlag.Relative.VELOCITY_Z);});
     }
 
     public void found2(Player p) {
         if (type.equals("oneway")) return;
         ImportiantMethods.broadcast("found2");
-        p.teleport(loc1.setDirection(p.getLocation().getDirection()));
-
+            ImportiantMethods.broadcast("true");
+            Bukkit.getScheduler().runTask(Dungin.plugin, task -> {p.teleport(loc1.setDirection(p.getLocation().getDirection()), TeleportFlag.Relative.VELOCITY_X, TeleportFlag.Relative.VELOCITY_Y, TeleportFlag.Relative.VELOCITY_Z);});
     }
 
     public void remove() {
