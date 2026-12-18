@@ -17,9 +17,10 @@ import java.io.IOException;
 import java.util.*;
 
 public class ImportiantMethods {
-    public static Map<String, Object> OBJECT_MAP = new HashMap<>();
-    public static List<String> NAMESPACE = new ArrayList<>();
+    public static final Map<String, Object> OBJECT_MAP = new HashMap<>();
+    public static final List<String> NAMESPACE = new ArrayList<>();
     public static final List<OfflinePlayer> DEBUG_PLAYER_LIST = new ArrayList<>();
+    public static final List<String> toBuildList = new ArrayList<>();
 
 
     //mobs spawner methods

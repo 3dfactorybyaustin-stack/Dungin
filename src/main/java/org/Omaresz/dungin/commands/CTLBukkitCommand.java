@@ -173,17 +173,18 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
         // namespace refreneces
         else if (args.length == 2){
 
-        if (args[0].equals("deactivate") || args[0].equals("activate") || args[0].equals("remove") || args[0].equals("build") || args[0].equals("status")) {
-                return ImportiantMethods.NAMESPACE;
+            if (args[0].equals("deactivate") || args[0].equals("activate") || args[0].equals("remove") || args[0].equals("status")) {
+                    return ImportiantMethods.NAMESPACE;
+                }
+
+
+                else if (args[0].equals("spawners")) {
+                    return MobSpawner.OPERATIONLIST;
+                }
+
+
             }
-
-
-            else if (args[0].equals("spawners")) {
-                return MobSpawner.OPERATIONLIST;
-            }
-
-
-        }
+            else if (args[0].equals("build")) return ImportiantMethods.toBuildList;
 
         return List.of("");
         }

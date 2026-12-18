@@ -55,6 +55,7 @@ public class Teleporter {
         this.id = id;
         ImportiantMethods.NAMESPACE.add(id);
         ImportiantMethods.OBJECT_MAP.put(id, this);
+        ImportiantMethods.toBuildList.add(this.id);
     }
 
 
@@ -115,7 +116,8 @@ public class Teleporter {
     //function methods
 
     public void build() {
-        if (!Dungin.TELEPORTER_LIST.contains(this)) Dungin.TELEPORTER_LIST.add(this);
+        if (!ImportiantMethods.toBuildList.contains(this.id)) return;
+
         ImportiantMethods.dunginDevBroadcast("object built - <green>" + id);
         active = true;
         buildTeleporterParticles();
