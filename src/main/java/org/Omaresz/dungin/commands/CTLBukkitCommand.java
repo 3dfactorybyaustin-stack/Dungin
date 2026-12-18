@@ -89,7 +89,7 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
         } else if (args[0].equals("spawners")) {
             if (args.length > 0) {
                 if (args[1].equals("purge")) {
-                    MobSpawner.purgeMobs();
+                    MobSpawner.purgeAll();
                     MobSpawner.spawnAll();
                 } else ImportiantMethods.dunginMessage((Player) sender, "Unknown operation", "warn");
             } else ImportiantMethods.dunginMessage((Player) sender, "No operation specified", "warn");

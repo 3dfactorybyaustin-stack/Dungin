@@ -60,6 +60,6 @@ public final class Dungin extends JavaPlugin {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        MobSpawner.purgeMobs();
+        MobSpawner.purgeAll();
     }
 }

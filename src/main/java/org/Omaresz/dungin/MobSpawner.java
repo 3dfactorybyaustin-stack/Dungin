@@ -1,8 +1,8 @@
 package org.Omaresz.dungin;
 
 import org.Omaresz.dungin.backend.ImportiantMethods;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 
 import java.util.*;
@@ -114,13 +114,15 @@ public class MobSpawner {
     }
 
     public void activate() {
+        if (active) return;
         active = true;
-        if (mobList.size() < 2) spawn();
+        spawn();
         ImportiantMethods.dunginDevBroadcast("Object Activated - <green>" + id);
     }
 
     public void deactivate() {
         active = false;
+        purge();
         ImportiantMethods.dunginDevBroadcast("Object Deactivated - <green>" + id);
     }
 
@@ -141,11 +143,17 @@ public class MobSpawner {
         ImportiantMethods.dunginDevBroadcast("object built - <green>" + id);
     }
 
+    public void purge() {
+        for (UUID mob : mobList) {
+            Bukkit.getEntity(mob).remove();
+        }
+    }
+
     public void remove() {
         Dungin.MOD_SPAWNER_LIST.remove(this);
         SPAWNER_MAP.remove(this);
         ImportiantMethods.NAMESPACE.remove(id);
-        active = false;
+        deactivate();
     }
 
     public static List<String> getTypeList() {
@@ -158,7 +166,7 @@ public class MobSpawner {
         }
     }
 
-    public static void purgeMobs() {
+    public static void purgeAll() {
         for (Mob mob : DungeonMobs.baseWorld.getEntitiesByClass(Mob.class)) {
             if (mob.getPersistentDataContainer().has(DungeonMobs.DUNGEON_MOB_SPAWNER)) mob.remove();
         }
