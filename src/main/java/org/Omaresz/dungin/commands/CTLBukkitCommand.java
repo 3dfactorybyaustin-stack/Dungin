@@ -167,7 +167,7 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
                 if (args[3].equals("type")) return Teleporter.typeList;
                 else if (args[3].equals("effects")) ;
             }
-
+//dctl edit name type
         }
         else if (args[0].equals("build")) return ImportiantMethods.toBuildList;
 

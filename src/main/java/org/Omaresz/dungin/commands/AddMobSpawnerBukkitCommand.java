@@ -48,7 +48,7 @@ public class AddMobSpawnerBukkitCommand implements TabCompleter, TabExecutor {
             else ((Player) sender).sendActionBar(MiniMessage.miniMessage().deserialize("<green>ID Available"));
         }
         switch (args.length) {
-            case 0: return List.of("name");
+            case 0, 1: return List.of("name");
             case 2: return DungeonMobs.getMobList();
             case 3: return MobSpawner.getTypeList();
             case 4: return List.of("spawnCount");
