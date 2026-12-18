@@ -30,7 +30,7 @@ public class Teleporter {
 
     public static List<String> typeList = List.of("normal", "oneway");
 
-    public Teleporter(String id, Location loc1, Location loc2, int locSize1, int locSize2, String type, String effects) {
+    public Teleporter(String id, Location loc1, Location loc2, double locSize1, double locSize2, String type, String effects) {
         this.loc1 = loc1;
         this.loc2 = loc2;
         this.locSize1 = locSize1;

@@ -55,52 +55,52 @@ public class DunginFiles {
 
 
         //Mob Spawners
-        List<String> idList = new ArrayList<>();
-        List<Location> locationList = new ArrayList<>();
-        List<String> entityList = new ArrayList<>();
-        List<String> typeList = new ArrayList<>();
-        List<Integer> spawnCountList = new ArrayList<>();
+        List<String> spawnerIdList = new ArrayList<>();
+        List<Location> spawnerLocationList = new ArrayList<>();
+        List<String> spawnerEntityList = new ArrayList<>();
+        List<String> spawnerTypeList = new ArrayList<>();
+        List<Integer> spawnerSpawnCountList = new ArrayList<>();
 
         for (MobSpawner spawner : Dungin.MOD_SPAWNER_LIST) {
-            idList.add(spawner.getId());
-            locationList.add(spawner.getLocation());
-            entityList.add(spawner.getMob());
-            typeList.add(spawner.getType());
-            spawnCountList.add(spawner.getSpawnCount());
+            spawnerIdList.add(spawner.getId());
+            spawnerLocationList.add(spawner.getLocation());
+            spawnerEntityList.add(spawner.getMob());
+            spawnerTypeList.add(spawner.getType());
+            spawnerSpawnCountList.add(spawner.getSpawnCount());
         }
 
-        objectListYML.set("spawnerIdList", idList);
-        objectListYML.set("spawnerLocationList", locationList);
-        objectListYML.set("spawnerEntityList", entityList);
-        objectListYML.set("spawnerTypeList", typeList);
-        objectListYML.set("spawnerSpawnCountList", spawnCountList);
+        objectListYML.set("spawnerIdList", spawnerIdList);
+        objectListYML.set("spawnerLocationList", spawnerLocationList);
+        objectListYML.set("spawnerEntityList", spawnerEntityList);
+        objectListYML.set("spawnerTypeList", spawnerTypeList);
+        objectListYML.set("spawnerSpawnCountList", spawnerSpawnCountList);
 
         //Teleporters
-        idList.clear();
-        locationList.clear();
+        List<String> teleporterIdList = new ArrayList<>();
+        List<Location> teleporterLocationList = new ArrayList<>();
         List<Location> location2List = new ArrayList<>();
-        typeList.clear();
-        List<String> effectList = new ArrayList<>();
-        List<Double> sizeList = new ArrayList<>();
-        List<Double> size2List = new ArrayList<>();
+        List<String> teleporterTypeList = new ArrayList<>();
+        List<String> teleporterEffectList = new ArrayList<>();
+        List<Double> teleporerSizeList = new ArrayList<>();
+        List<Double> teleporterSize2List = new ArrayList<>();
 
         for (Teleporter obj : Dungin.TELEPORTER_LIST){
-            idList.add(obj.getId());
-            locationList.add(obj.getLoc1());
+            teleporterIdList.add(obj.getId());
+            teleporterLocationList.add(obj.getLoc1());
             location2List.add(obj.getLoc2());
-            typeList.add(obj.getType());
-            effectList.add(obj.getEffects());
-            sizeList.add(obj.getLocSize1());
-            size2List.add(obj.getLocSize2());
+            teleporterTypeList.add(obj.getType());
+            teleporterEffectList.add(obj.getEffects());
+            teleporerSizeList.add(obj.getLocSize1());
+            teleporterSize2List.add(obj.getLocSize2());
         }
 
-        objectListYML.set("teleporterIdList", idList);
-        objectListYML.set("teleporterLocation1List", locationList);
+        objectListYML.set("teleporterIdList", teleporterIdList);
+        objectListYML.set("teleporterLocation1List", teleporterLocationList);
         objectListYML.set("teleporterLocation2List", location2List);
-        objectListYML.set("teleporterTypeList", typeList);
-        objectListYML.set("teleporterEffectList", effectList);
-        objectListYML.set("teleporterSize1List", sizeList);
-        objectListYML.set("teleporterSize2List", size2List);
+        objectListYML.set("teleporterTypeList", teleporterTypeList);
+        objectListYML.set("teleporterEffectList", teleporterEffectList);
+        objectListYML.set("teleporterSize1List", teleporerSizeList);
+        objectListYML.set("teleporterSize2List", teleporterSize2List);
 
 
 
@@ -126,32 +126,38 @@ public class DunginFiles {
     public static void loadFile() {
 
         //Mob Spawners
-        List<String> idList = objectListYML.getStringList("spawnerIdList");
-        List<Location> locationList = new ArrayList<>();
+        List<String> spawnerIdList = objectListYML.getStringList("spawnerIdList");
+        List<Location> spawnerLocationList = new ArrayList<>();
         for (Object obj : objectListYML.getList("spawnerLocationList", List.of())) {
-            locationList.add((Location) obj);
+            spawnerLocationList.add((Location) obj);
         }
-        List<String> entityList = objectListYML.getStringList("spawnerEntityList");
-        List<String> typeList = objectListYML.getStringList("spawnerTypeList");
+        List<String> spawnerEntityList = objectListYML.getStringList("spawnerEntityList");
+        List<String> spawnerTypeList = objectListYML.getStringList("spawnerTypeList");
         List<Integer> spawnCountList = objectListYML.getIntegerList("spawnerSpawnCountList");
 
         Dungin.MOD_SPAWNER_LIST.clear();
-        for (int i = 0; i < idList.size(); i++) {
-            new MobSpawner(idList.get(i), locationList.get(i), entityList.get(i), typeList.get(i), spawnCountList.get(i), false);
+        for (int i = 0; i < spawnerIdList.size(); i++) {
+            new MobSpawner(spawnerIdList.get(i), spawnerLocationList.get(i), spawnerEntityList.get(i), spawnerTypeList.get(i), spawnCountList.get(i), false);
         }
 
         //Teleporters
-        idList = objectListYML.getStringList("teleporterIdList");
-        locationList.clear();
+        List<String> teleporterIdList = objectListYML.getStringList("teleporterIdList");
+        List<Location> teleporterLocationList = new ArrayList<>();
         for (Object obj : objectListYML.getList("teleporterLocation1List", List.of())) {
-            locationList.add((Location) obj);
+            teleporterLocationList.add((Location) obj);
         }
-        List<Location> location2List = new ArrayList<>();
+        List<Location> teleporterLocation2List = new ArrayList<>();
         for (Object obj : objectListYML.getList("teleporterLocation2List", List.of())) {
-            location2List.add((Location) obj);
+            teleporterLocation2List.add((Location) obj);
         }
-        typeList = objectListYML.getStringList("teleporterTypeList");
-        List<String> effectList = new ArrayList<>();
+
+        List<String> teleporterTypeList = objectListYML.getStringList("teleporterTypeList");
+        List<String> teleporterEffectList = objectListYML.getStringList("teleporterEffectList");
+        List<Double> teleporterSize1List = objectListYML.getDoubleList("teleporterSize1List");
+        List<Double> teleporterSize2List = objectListYML.getDoubleList("teleporterSize2List");
+        for (int i = 0;i < teleporterIdList.size(); i++) {
+            new Teleporter(teleporterIdList.get(i), teleporterLocationList.get(i), teleporterLocation2List.get(i), teleporterSize1List.get(i), teleporterSize2List.get(i), teleporterTypeList.get(i), teleporterEffectList.get(i));
+        }
 
 
 
