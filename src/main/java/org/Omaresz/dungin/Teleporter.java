@@ -30,13 +30,13 @@ public class Teleporter {
 
     public static List<String> typeList = List.of("normal", "oneway");
 
-    public Teleporter(String id, Location loc1, Location loc2) {
+    public Teleporter(String id, Location loc1, Location loc2, int locSize1, int locSize2, String type, String effects) {
         this.loc1 = loc1;
         this.loc2 = loc2;
-        locSize1 = 1;
-        locSize2 = 1;
-        type = "normal";
-        effects = "basic";
+        this.locSize1 = locSize1;
+        this.locSize2 = locSize2;
+        this.type = type;
+        this.effects = effects;
         Dungin.TELEPORTER_LIST.add(this);
         active = true;
         buildTeleporterParticles();
@@ -72,6 +72,7 @@ public class Teleporter {
 
     public String getType() { return type; }
 
+    public String getId() { return id; }
 
 
 
