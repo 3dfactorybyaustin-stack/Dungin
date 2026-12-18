@@ -47,6 +47,7 @@ public class Teleporter {
 
     public Teleporter(String id, Location loc1) {
         this.loc1 = loc1;
+        this.loc2 = null;
         locSize1 = 1;
         locSize2 = 1;
         type = "normal";
@@ -56,6 +57,7 @@ public class Teleporter {
         ImportiantMethods.NAMESPACE.add(id);
         ImportiantMethods.OBJECT_MAP.put(id, this);
         ImportiantMethods.toBuildList.add(this.id);
+        ImportiantMethods.broadcast(ImportiantMethods.toBuildList.toString());
     }
 
 
@@ -116,10 +118,18 @@ public class Teleporter {
     //function methods
 
     public void build() {
+        ImportiantMethods.broadcast("build called");
         if (!ImportiantMethods.toBuildList.contains(this.id)) return;
+        if (loc1 == null || loc2 == null || !(typeList.contains(type))){
+            ImportiantMethods.dunginDevBroadcast("object build failed (invalid attributes) - <red>" + id);
+            return;
+        }
 
+
+        Dungin.TELEPORTER_LIST.add(this);
         ImportiantMethods.dunginDevBroadcast("object built - <green>" + id);
         active = true;
+        ImportiantMethods.toBuildList.remove(id);
         buildTeleporterParticles();
     }
     public void found1(Player p, Vector velocity) {

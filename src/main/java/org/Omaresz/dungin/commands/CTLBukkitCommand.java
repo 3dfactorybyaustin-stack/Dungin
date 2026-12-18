@@ -144,7 +144,7 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
                 return false;
             }
             ImportiantMethods.buildObject(args[1]);
-            ImportiantMethods.dunginMessage((Player) sender, "object built", "success");
+            ImportiantMethods.dunginMessage((Player) sender, "object build attempted", "success");
         }
         return true;
     }
@@ -169,6 +169,8 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
             }
 
         }
+        else if (args[0].equals("build")) return ImportiantMethods.toBuildList;
+
 
         // namespace refreneces
         else if (args.length == 2){
@@ -184,7 +186,6 @@ public class CTLBukkitCommand implements TabCompleter, TabExecutor {
 
 
             }
-            else if (args[0].equals("build")) return ImportiantMethods.toBuildList;
 
         return List.of("");
         }
